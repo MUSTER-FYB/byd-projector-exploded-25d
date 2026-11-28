@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BYD 智能投影 · 2.5D 高精交互爆炸图</title>
+<link rel="stylesheet" href="./style.css?v=4">
+</head>
+<body class="theme-light">
+  <div id="stage-wrap">
+    <div id="stage">
+      <!-- 爆炸中心虚线轴 -->
+      <svg id="axis-svg" viewBox="-400 -700 800 1400" aria-hidden="true">
+        <line id="axis-line" x1="0" y1="-560" x2="0" y2="560" />
+      </svg>
+
+      <!-- 合拢态完整主机（收拢时无缝显示，彻底消除分层接缝） -->
+      <div id="assembled-wrap" class="layer-node assembled-node">
+        <img src="./parts/00_assembled.webp" alt="BYD 智能投影整机" draggable="false">
+        <div class="assembled-glow"></div>
+      </div>
+
+      <!-- 17 层独立零件容器 -->
+      <div id="layers-root"></div>
+
+      <!-- 风道气流 & 声波演示 SVG 覆盖层 -->
+      <svg id="fx-svg" viewBox="-500 -600 1000 1200" aria-hidden="true">
+        <defs>
+          <linearGradient id="airGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
+          </linearGradient>
+          <filter id="glowBlur">
+            <feGaussianBlur stdDeviation="3" result="b" />
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g id="fx-airflow" filter="url(#glowBlur)"></g>
+        <g id="fx-waves"></g>
+      </svg>
+
+      <!-- 零件编号浮标容器 -->
+      <div id="marks-root"></div>
+    </div>
+  </div>
+
+  <!-- 左上角标题 -->
+  <header id="title">
+    <div class="badge-pill">2.5D PHOTOREALISTIC EXPLODED VIEW</div>
+    <h1>BYD 智能投影 · 结构拆解</h1>
+    <p>移动鼠标体验 2.5D 视差 · 滚轮缩放 · 拖拽平移 · 点击零件或右侧列表聚焦（↑↓ 键切换）</p>
+  </header>
+
+  <!-- 左侧选中零件详情卡 -->
+  <aside id="info" class="glass" aria-live="polite">
+    <div class="info-head">
+      <span id="iidx" class="info-idx">01 / 17</span>
+      <small id="itag"></small>
+      <button id="iClose" title="取消选中">×</button>
+    </div>
+    <div class="info-thumb-wrap">
+      <img id="ithumb" alt="" draggable="false">
+    </div>
+    <h2 id="ititle"></h2>
+    <p id="ibody"></p>
+    <div class="info-nav">
+      <button id="iPrev">← 上一层</button>
+      <button id="iNext">下一层 →</button>
+    </div>
+  </aside>
+
+  <!-- 右侧 17 层零件目录 -->
+  <nav id="list" class="glass" aria-label="零件层级列表"></nav>
+
+  <!-- 底部控制栏 -->
+  <footer id="bar" class="glass">
+    <label class="slider-wrap">
+      <span>爆炸程度</span>
+      <input id="ex" type="range" min="0" max="100" value="0">
+      <em id="exVal">0%</em>
+    </label>
+    <span class="sep"></span>
+    <button id="bExplode" class="primary">一键爆炸</button>
+    <button id="bLight">点亮灯光</button>
+    <button id="bDemo">风道/声波</button>
+    <button id="bDock">底座脱离</button>
+    <button id="bAuto">自动视差</button>
+    <button id="bTheme">暗夜展台</button>
+    <button id="bMarks">隐藏标注</button>
+    <button id="bReset" title="重置缩放和平移">复位视角</button>
+  </footer>
+
+  <script src="./app.js?v=10"></script>
+</body>
+</html>
